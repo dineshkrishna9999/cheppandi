@@ -49,7 +49,8 @@ pictures were made with an AI image generator.
 You need JDK 17, the Android SDK (platform 34), ADB, and a TV with Android 8.1 or later and a microphone that
 apps can use.
 
-1. Get a key from [Google AI Studio](https://aistudio.google.com/apikey). Save it in a file outside this folder.
+1. Get a key from [Google AI Studio](https://aistudio.google.com/apikey). Save it as `private/gemini-key.txt`.
+   Git ignores the `private` folder.
 2. Build and install:
    ```bash
    ./gradlew assembleRelease
@@ -58,7 +59,7 @@ apps can use.
    ```
 3. Open **Cheppandi** once on the TV, then copy the key:
    ```bash
-   adb push <your-key-file> /sdcard/Android/data/com.dinesh.cheppandi/files/gemini-key.txt
+   adb push private/gemini-key.txt /sdcard/Android/data/com.dinesh.cheppandi/files/gemini-key.txt
    ```
    The next talk moves the key to the app's private storage and deletes this copy.
 4. On the TV, open Settings > Accessibility and turn on **Cheppandi talk button**.

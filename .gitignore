@@ -4,8 +4,9 @@ local.properties
 *.apk
 .idea/
 .DS_Store
+# Your Gemini key and notes about your own TV
+private/
 *key*.txt
-.og-voice-key
 __pycache__/
 tools/venv/
 src/release/res/values/my-tv.xml
