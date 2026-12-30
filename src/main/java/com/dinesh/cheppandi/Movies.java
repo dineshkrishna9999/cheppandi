@@ -3,7 +3,9 @@ package com.dinesh.cheppandi;
 import android.content.ContentUris;
 import android.content.Context;
 import android.database.Cursor;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
+import android.os.Environment;
 import android.provider.MediaStore.Video.VideoColumns;
 import android.provider.MediaStore.Video.Media;
 import android.util.Log;
@@ -12,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/** The movies in the TV storage and on USB drives, newest first. Android keeps the list up to date. */
+/** The movies in the TV storage and on USB drives, newest first. */
 final class Movies {
 
     private static final String TAG = "CheppandiMovies";
@@ -20,6 +22,15 @@ final class Movies {
             {VideoColumns._ID, VideoColumns.DISPLAY_NAME, VideoColumns.DURATION};
 
     private Movies() {
+    }
+
+    /**
+     * Some apps save a movie without telling Android, which then finds it only after a restart.
+     * Android skips the files it already knows, so this is quick. It calls back on another thread.
+     */
+    static void checkForNew(Context context, Runnable done) {
+        String[] folders = {Environment.getExternalStorageDirectory().getPath()};
+        MediaScannerConnection.scanFile(context, folders, null, (path, uri) -> done.run());
     }
 
     static List<Movie> find(Context context) {
