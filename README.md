@@ -29,7 +29,7 @@ pictures were made with an AI image generator.
 
 - Plays movies from the TV storage or a USB drive. New files appear by themselves.
 - Searches YouTube for songs, news or anything else.
-- Goes back to the dish box.
+- Goes back to the dish box, by voice or with its own remote button.
 - Shows every movie as a card, so the remote works too, also without internet.
 - Continues a movie where it was left.
 - Changes the sound track by itself when a movie gets stuck on a Dolby track.
@@ -39,7 +39,7 @@ pictures were made with an AI image generator.
 - The microphone is on only while the talk screen is open. There is no wake word.
 - While the TV listens, your voice goes to Google. The names of your movies go to Google too.
   On the free tier, Google may use this data. Read the [Gemini API terms](https://ai.google.dev/gemini-api/terms).
-- The button service sees key presses only to catch the talk button. It cannot read the screen.
+- The button service sees key presses only to catch the talk and dish buttons. It cannot read the screen.
 - There are no ads or analytics.
 - The free tier has a limit. After that, the TV says that it cannot talk, and the cards still work.
   Google sets the [prices](https://ai.google.dev/gemini-api/docs/pricing) for paid use.
@@ -74,6 +74,8 @@ The defaults are in `src/main/res/values/config.xml`. To change one, put it in
 <resources>
     <!-- The Android key code. A key test app shows it. "getevent" shows a different number, the scan code. -->
     <integer name="talk_key_code">4166</integer>
+    <!-- Opens the dish box at once. 4020 is the TCL Channel button on our remote. Off by default. -->
+    <integer name="dish_key_code">4020</integer>
     <string name="dish_input" translatable="false">com.tcl.tvinput/.TvPassThroughService/HW16</string>
 </resources>
 ```
@@ -85,7 +87,8 @@ The defaults are in `src/main/res/values/config.xml`. To change one, put it in
 
 | File | Job |
 |---|---|
-| `TalkButtonService` | Catches the talk button |
+| `TalkButtonService` | Catches the talk button and the dish button |
+| `DishBox` | Opens the input of the dish box |
 | `TalkActivity` | The talk screen: greeting, turns, cards and actions |
 | `LiveTalk` | The connection to Gemini Live |
 | `Mic`, `Speaker` | Sound in and out |

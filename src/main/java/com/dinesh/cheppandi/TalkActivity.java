@@ -9,7 +9,6 @@ import android.graphics.Bitmap;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
-import android.media.tv.TvContract;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -311,9 +310,7 @@ public final class TalkActivity extends Activity implements LiveTalk.Listener {
             case TOOL_YOUTUBE -> open(new Intent(Intent.ACTION_VIEW, Uri.parse(YOUTUBE_SEARCH).buildUpon()
                     .appendQueryParameter("search_query", arguments.optString("query")).build()),
                     R.string.youtube_package);
-            case TOOL_DISH -> open(new Intent(Intent.ACTION_VIEW,
-                    TvContract.buildChannelUriForPassthroughInput(getString(R.string.dish_input))),
-                    R.string.live_tv_package);
+            case TOOL_DISH -> open(DishBox.intent(this), R.string.live_tv_package);
             case TOOL_CLOSE -> finish();
             default -> couldNotOpen();
         }

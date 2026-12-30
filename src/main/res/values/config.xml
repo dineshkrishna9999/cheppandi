@@ -3,6 +3,8 @@
 <resources>
     <!-- The remote button that starts a talk. 4166 is the Sony LIV button on TCL remotes. -->
     <integer name="talk_key_code">4166</integer>
+    <!-- A second button that opens the dish box at once, without a talk. 0 means no button. -->
+    <integer name="dish_key_code">0</integer>
 
     <!-- Used only for a movie that the built-in player cannot play. -->
     <string name="other_player_package" translatable="false">org.videolan.vlc</string>

@@ -4,7 +4,7 @@
 <resources>
     <string name="app_name" translatable="false">Cheppandi</string>
     <string name="service_label" translatable="false">Cheppandi talk button</string>
-    <string name="service_description" translatable="false">Opens Cheppandi when the talk button on the remote is pressed. It cannot read the screen.</string>
+    <string name="service_description" translatable="false">Opens Cheppandi or the dish box when its button on the remote is pressed. It cannot read the screen.</string>
 
     <string name="greeting">చెప్పండి, సినిమా పెట్టమంటారా?</string>
     <string name="offline">ఇంటర్నెట్ రావడం లేదండి. రిమోట్‌తో సినిమా ఎంచుకోండి.</string>
