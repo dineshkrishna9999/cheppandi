@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything that differs from one TV to another. Put your own values in my-tv.xml (see README). -->
+<resources>
+    <!-- The remote button that starts a talk. 4166 is the Sony LIV button on TCL remotes. -->
+    <integer name="talk_key_code">4166</integer>
+
+    <!-- Used only for a movie that the built-in player cannot play. -->
+    <string name="other_player_package" translatable="false">org.videolan.vlc</string>
+    <string name="youtube_package" translatable="false">com.google.android.youtube.tv</string>
+
+    <!-- The input of the dish box. HW15, HW16 and HW17 are HDMI 1, 2 and 3 on a TCL G09. -->
+    <string name="live_tv_package" translatable="false">com.tcl.tv</string>
+    <string name="dish_input" translatable="false">com.tcl.tvinput/.TvPassThroughService/HW15</string>
+
+    <!-- Shorter videos are personal clips, not movies. -->
+    <integer name="movie_min_minutes">40</integer>
+
+    <string name="live_model" translatable="false">gemini-live-1</string>
+    <!-- Each model has its own free limit. This one takes over when the first is used up. -->
+    <string name="live_model_backup" translatable="false">gemini-4-live</string>
+    <string name="live_voice" translatable="false">Kore</string>
+    <string name="live_language" translatable="false">te-IN</string>
+</resources>

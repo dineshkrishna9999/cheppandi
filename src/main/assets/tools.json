@@ -1,0 +1,32 @@
+[
+  {
+    "name": "play_movie",
+    "description": "Plays one of the movies stored on this TV.",
+    "parameters": {
+      "type": "OBJECT",
+      "properties": {
+        "id": {"type": "INTEGER", "description": "The id of the movie in the list."}
+      },
+      "required": ["id"]
+    }
+  },
+  {
+    "name": "play_on_youtube",
+    "description": "Opens YouTube with search results for anything that is not a movie on this TV.",
+    "parameters": {
+      "type": "OBJECT",
+      "properties": {
+        "query": {"type": "STRING", "description": "What to search for, for example: Ghantasala old Telugu songs"}
+      },
+      "required": ["query"]
+    }
+  },
+  {
+    "name": "open_dish",
+    "description": "Goes back to the dish box (live TV)."
+  },
+  {
+    "name": "close",
+    "description": "Ends the conversation when they want nothing."
+  }
+]

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="listening">#FFB74A</color>
+    <color name="speaking">#6FD3FF</color>
+    <color name="offline">#8A8F9C</color>
+    <color name="text">#FFFFFF</color>
+    <color name="text_soft">#B9BDC9</color>
+    <color name="card">#262A38</color>
+</resources>

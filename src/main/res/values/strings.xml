@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The screen is for Telugu speakers, so Telugu is the default language. greeting and offline are also
+     recorded in res/raw: run tools/make_clips.py again after a change here. -->
+<resources>
+    <string name="app_name" translatable="false">Cheppandi</string>
+    <string name="service_label" translatable="false">Cheppandi talk button</string>
+    <string name="service_description" translatable="false">Opens Cheppandi when the talk button on the remote is pressed. It cannot read the screen.</string>
+
+    <string name="greeting">చెప్పండి, సినిమా పెట్టమంటారా?</string>
+    <string name="offline">ఇంటర్నెట్ రావడం లేదండి. రిమోట్‌తో సినిమా ఎంచుకోండి.</string>
+    <string name="offline_no_movies">ఇంటర్నెట్ రావడం లేదండి. కాసేపటి తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="cannot_talk">ఇప్పుడు మాట్లాడలేకపోతున్నాను అండి. రిమోట్‌తో సినిమా ఎంచుకోండి.</string>
+    <string name="cannot_talk_no_movies">ఇప్పుడు మాట్లాడలేకపోతున్నాను అండి. కాసేపటి తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="cannot_open">అది తెరవలేకపోయాను అండి.</string>
+
+    <string name="movie_card" translatable="false">%1$d. %2$s</string>
+    <string name="status_speaking">మాట్లాడుతున్నాను…</string>
+    <string name="status_listening">వింటున్నాను… మాట్లాడండి</string>
+    <string name="status_offline">ఇంటర్నెట్ లేదు</string>
+    <string name="status_no_key" translatable="false">Setup needed: the Gemini key is missing</string>
+</resources>
