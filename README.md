@@ -1,3 +1,5 @@
+![Cheppandi: talk to your Android TV in Telugu](docs/cover.jpg)
+
 # Cheppandi (చెప్పండి)
 
 A voice helper for Android TV, made for parents who find a smart TV difficult. They press one button on the
@@ -11,6 +13,17 @@ remote and talk in Telugu. The TV speaks first, tells them which movies it has, 
 
 It uses the [Gemini Live API](https://ai.google.dev/gemini-api/docs/live) with your own key. Tested on one TV:
 a TCL Smart TV Pro (G09, Android 12). It is an early version.
+
+## Screenshots
+
+| The TV speaks first | Choose by voice or with the remote |
+|---|---|
+| ![The TV asks if it should play a movie](docs/speaking.jpg) | ![A movie card selected with the remote](docs/choose.jpg) |
+
+![A movie playing](docs/player.jpg)
+
+These are real screens of the app on an Android TV emulator. The four movies are invented samples, and their
+pictures were made with an AI image generator.
 
 ## What it does
 
@@ -88,4 +101,4 @@ two sentences that the TV says without internet. Both need `pip install websocke
 
 [MIT](LICENSE). It uses [OkHttp](https://github.com/square/okhttp) and
 [AndroidX Media3](https://github.com/androidx/media), both Apache 2.0. This project is not connected to Google,
-TCL or Sony.
+TCL or Sony. See also [OG TV Launcher](https://github.com/dineshkrishna9999/og-tv-launcher), a home screen for the TV.
