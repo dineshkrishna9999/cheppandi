@@ -59,7 +59,7 @@ The defaults are in `src/main/res/values/config.xml`. To change one, put it in
 
 ```xml
 <resources>
-    <!-- Press a button while "adb shell getevent -l" or a key test app runs to find its code. -->
+    <!-- The Android key code. A key test app shows it. "getevent" shows a different number, the scan code. -->
     <integer name="talk_key_code">4166</integer>
     <string name="dish_input" translatable="false">com.tcl.tvinput/.TvPassThroughService/HW16</string>
 </resources>
