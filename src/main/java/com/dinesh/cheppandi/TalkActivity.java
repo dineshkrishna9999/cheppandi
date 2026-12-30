@@ -55,12 +55,15 @@ public final class TalkActivity extends Activity implements LiveTalk.Listener {
     private static final long REMOTE_MS = 60_000;
     /** The last words of a reply can arrive after the tool call. */
     private static final long LAST_WORDS_MS = 500;
+    /** The greeting covers this wait. After it, the talk starts with the movies known so far. */
+    private static final long NEW_MOVIES_MS = 2_000;
     private static final float FOCUS_SCALE = 1.08f;
     private static final long FOCUS_MS = 120;
     private static final byte[] SILENCE = new byte[Mic.PIECE_BYTES];
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable noAnswer = this::onNoAnswer;
+    private final Runnable startTalk = this::startTalk;
     private Runnable lastAction = () -> { };
     private List<Movie> movies = List.of();
     private VoiceOrbView orb;
@@ -74,6 +77,7 @@ public final class TalkActivity extends Activity implements LiveTalk.Listener {
     private volatile LiveTalk live;
     private volatile boolean listening;
     private boolean offline;
+    private boolean checkingMovies;
     private boolean usingBackup;
     /** Gemini is still sending the current reply. */
     private boolean replyOpen;
@@ -139,9 +143,23 @@ public final class TalkActivity extends Activity implements LiveTalk.Listener {
         showSpeaking();
         caption.setText(R.string.greeting);
         speaker.play(recording(R.raw.greeting));
+        speaker.whenDone(this::listen);
+        checkingMovies = true;
+        Movies.checkForNew(this, () -> handler.post(startTalk));
+        handler.postDelayed(startTalk, NEW_MOVIES_MS);
+    }
+
+    /** Gemini gets the list of movies only once, at the start, so the list has to be complete by then. */
+    private void startTalk() {
+        if (!checkingMovies || isFinishing()) return;
+        checkingMovies = false;
+        List<Movie> found = Movies.find(this);
+        if (!found.equals(movies)) {
+            movies = found;
+            showMovies();
+        }
         usingBackup = false;
         connect(R.string.live_model);
-        if (!offline) speaker.whenDone(this::listen);
     }
 
     private void connect(int model) {
@@ -363,6 +381,7 @@ public final class TalkActivity extends Activity implements LiveTalk.Listener {
 
     private void showMovies() {
         ViewGroup row = findViewById(R.id.movies);
+        row.removeAllViews();
         for (Movie movie : movies) {
             View card = getLayoutInflater().inflate(R.layout.item_movie, row, false);
             card.setClipToOutline(true);
@@ -374,17 +393,19 @@ public final class TalkActivity extends Activity implements LiveTalk.Listener {
                     .scaleX(focused ? FOCUS_SCALE : 1).scaleY(focused ? FOCUS_SCALE : 1).setDuration(FOCUS_MS));
             row.addView(card);
         }
-        new Thread(() -> loadPictures(row), "movie-pictures").start();
+        List<Movie> shown = movies;
+        new Thread(() -> loadPictures(row, shown), "movie-pictures").start();
     }
 
-    private void loadPictures(ViewGroup row) {
-        MoviePictures.makeAll(this, movies);
-        for (Movie movie : movies) {
+    private void loadPictures(ViewGroup row, List<Movie> shown) {
+        MoviePictures.makeAll(this, shown);
+        for (Movie movie : shown) {
             Bitmap picture = MoviePictures.get(this, movie);
             if (picture == null) continue;
             handler.post(() -> {
-                ImageView view = row.findViewWithTag(movie).findViewById(R.id.picture);
-                view.setImageBitmap(picture);
+                View card = row.findViewWithTag(movie);
+                // A new movie can replace the cards while the pictures load.
+                if (card != null) ((ImageView) card.findViewById(R.id.picture)).setImageBitmap(picture);
             });
         }
     }
