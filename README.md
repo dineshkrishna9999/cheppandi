@@ -11,6 +11,8 @@ remote and talk in Telugu. The TV speaks first, tells them which movies it has, 
 > **Parent:** రెండోది పెట్టు
 > **TV:** plays the second movie
 
+**[Try the talk in your browser](https://dineshkrishna9999.github.io/#tv)**. It is a scripted demo, so it needs no install and no key.
+
 It uses the [Gemini Live API](https://ai.google.dev/gemini-api/docs/live) with your own key. Tested on one TV:
 a TCL Smart TV Pro (G09, Android 12). It is an early version.
 
