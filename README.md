@@ -46,8 +46,17 @@ pictures were made with an AI image generator.
 
 ## Set it up
 
-You need JDK 17, the Android SDK (platform 34), ADB, and a TV with Android 8.1 or later and a microphone that
-apps can use.
+You need ADB, and a TV with Android 8.1 or later and a microphone that apps can use.
+
+**Without a build:** download the APK from the [latest release](https://github.com/dineshkrishna9999/cheppandi/releases/latest).
+Do step 1, then install the APK with these commands in place of step 2, and continue from step 3:
+
+```bash
+adb connect <tv-ip>:5555
+adb install -g cheppandi-v0.1.apk
+```
+
+**With your own build:** you also need JDK 17 and the Android SDK (platform 34). Do all the steps.
 
 1. Get a key from [Google AI Studio](https://aistudio.google.com/apikey). Save it as `private/gemini-key.txt`.
    Git ignores the `private` folder.
