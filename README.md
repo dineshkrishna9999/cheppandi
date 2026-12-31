@@ -8,8 +8,8 @@ remote and talk in Telugu. The TV speaks first, tells them which movies it has, 
 > **TV:** చెప్పండి, సినిమా పెట్టమంటారా?
 > **Parent:** అవును, పెట్టు
 > **TV:** tells them the movies in its storage, and asks which one to play
-> **Parent:** రెండోది పెట్టు
-> **TV:** plays the second movie
+> **Parent:** OG మూవీ పెట్టు
+> **TV:** plays OG
 
 **[Try the talk in your browser](https://dineshkrishna9999.github.io/#tv)**. It is a scripted demo, so it needs no install and no key.
 
