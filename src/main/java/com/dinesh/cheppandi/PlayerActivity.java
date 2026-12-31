@@ -21,6 +21,7 @@ import androidx.media3.common.MediaItem;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.TrackSelectionOverride;
+import androidx.media3.common.TrackSelectionParameters;
 import androidx.media3.common.Tracks;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.ExoPlayer;
@@ -52,6 +53,8 @@ public final class PlayerActivity extends Activity implements Player.Listener {
     private SharedPreferences positions;
     private PlayerView view;
     private ExoPlayer player;
+    private TrackSelectionParameters selection;
+    private long resumePosition;
     private long lastPosition = C.TIME_UNSET;
     private int stuckChecks;
     private boolean playOnReturn = true;
@@ -70,18 +73,8 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         view.setShowNextButton(false);
         view.setShowPreviousButton(false);
         view.setControllerAutoShow(false);
+        view.setKeepContentOnPlayerReset(true);
         setContentView(view);
-
-        player = new ExoPlayer.Builder(this).build();
-        player.setAudioAttributes(new AudioAttributes.Builder()
-                .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true);
-        player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon()
-                .setPreferredAudioLanguage(getString(R.string.live_language))
-                // Subtitles stay off until someone turns them on with the button.
-                .setIgnoredTextSelectionFlags(C.SELECTION_FLAG_DEFAULT | C.SELECTION_FLAG_FORCED)
-                .build());
-        player.addListener(this);
-        view.setPlayer(player);
         load();
     }
 
@@ -89,7 +82,6 @@ public final class PlayerActivity extends Activity implements Player.Listener {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        savePosition();
         setIntent(intent);
         playOnReturn = true;
         load();
@@ -98,10 +90,8 @@ public final class PlayerActivity extends Activity implements Player.Listener {
     private void load() {
         triedSound.clear();
         triedSound.addAll(positions.getStringSet(STUCK_SOUND + movie(), Set.of()));
-        player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon()
-                .clearOverridesOfType(C.TRACK_TYPE_AUDIO).build());
-        player.setMediaItem(MediaItem.fromUri(movie()), positions.getLong(movie().toString(), 0));
-        player.prepare();
+        selection = null;
+        resumePosition = positions.getLong(movie().toString(), 0);
     }
 
     private Uri movie() {
@@ -109,26 +99,51 @@ public final class PlayerActivity extends Activity implements Player.Listener {
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
+    protected void onResume() {
+        super.onResume();
+        player = new ExoPlayer.Builder(this).build();
+        player.setAudioAttributes(new AudioAttributes.Builder()
+                .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true);
+        if (selection == null) {
+            selection = player.getTrackSelectionParameters().buildUpon()
+                    .setPreferredAudioLanguage(getString(R.string.live_language))
+                    // Subtitles stay off until someone turns them on with the button.
+                    .setIgnoredTextSelectionFlags(C.SELECTION_FLAG_DEFAULT | C.SELECTION_FLAG_FORCED)
+                    .build();
+        }
+        player.setTrackSelectionParameters(selection);
+        player.setMediaItem(MediaItem.fromUri(movie()), resumePosition);
         player.setPlayWhenReady(playOnReturn);
+        player.addListener(this);
+        view.setPlayer(player);
+        if (playOnReturn) player.prepare();
+        else view.showController();
         stuckChecks = 0;
+        lastPosition = C.TIME_UNSET;
         handler.postDelayed(check, CHECK_MS);
     }
 
     @Override
-    protected void onStop() {
-        super.onStop();
-        handler.removeCallbacks(check);
+    protected void onPause() {
+        handler.removeCallbacksAndMessages(null);
         playOnReturn = player.getPlayWhenReady();
-        player.pause();
+        selection = player.getTrackSelectionParameters();
+        resumePosition = player.getCurrentPosition();
         savePosition();
+        view.setPlayer(null);
+        player.removeListener(this);
+        player.release();
+        player = null;
+        super.onPause();
     }
 
     @Override
-    protected void onDestroy() {
-        player.release();
-        super.onDestroy();
+    public void onPlayWhenReadyChanged(boolean ready, int reason) {
+        // Pausing alone keeps the TV's direct Dolby output open and blocks HDMI.
+        if (!ready && player.getPlayerError() == null && player.getPlaybackState() != Player.STATE_ENDED) {
+            savePosition();
+            player.stop();
+        }
     }
 
     private void savePosition() {
